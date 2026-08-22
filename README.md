@@ -1,50 +1,56 @@
 # @quenary/capacitor-yandex-ads
 
-Yandex Ads plugin for capacitor apps
+Capacitor plugin for [Yandex Mobile Ads SDK](https://ads.yandex.com/helpcenter/ru/dev/android) on Android and iOS. Supports sticky banners, interstitials, and rewarded video.
+
+Web is not implemented.
+
+## Compatibility
+
+| Plugin | Capacitor | Yandex Ads Android | Yandex Ads iOS |
+| --- | --- | --- | --- |
+| 0.0.1 | 8.x | 8.2.0 | 8.3.0 |
 
 ## Install
 
-To use npm
-
 ```bash
 npm install @quenary/capacitor-yandex-ads
-````
-
-To use yarn
-
-```bash
-yarn add @quenary/capacitor-yandex-ads
-```
-
-Sync native files
-
-```bash
 npx cap sync
 ```
 
-## API
+On iOS, add [SKAdNetwork identifiers](https://ads.yandex.com/helpcenter/ru/dev/ios/skadnetwork.md) to the app `Info.plist`. If you use Swift Package Manager, set `Other Linker Flags` to include `-ObjC`.
 
-<docgen-index>
+## Usage
 
-* [`echo(...)`](#echo)
-
-</docgen-index>
-
-<docgen-api>
-<!--Update the source file JSDoc comments and rerun docgen to update the docs below-->
-
-### echo(...)
+Call `setUserConsent` on every launch **before** `initialize`.
 
 ```typescript
-echo(options: { value: string; }) => Promise<{ value: string; }>
+import { YandexAds } from '@quenary/capacitor-yandex-ads';
+
+await YandexAds.setUserConsent({ value: true });
+await YandexAds.initialize();
+
+await YandexAds.loadBanner({
+  adUnitId: 'demo-banner-yandex',
+  position: 'top',
+  overlap: false,
+});
+await YandexAds.showBanner();
+
+await YandexAds.loadInterstitial({ adUnitId: 'demo-interstitial-yandex' });
+await YandexAds.showInterstitial();
+
+const rewardedHandle = await YandexAds.addListener('rewardedVideoAdRewarded', (reward) => {
+  // reward.type, reward.amount
+});
+await YandexAds.loadRewardedVideo({ adUnitId: 'demo-rewarded-yandex' });
+await YandexAds.showRewardedVideo();
+await rewardedHandle.remove();
 ```
 
-| Param         | Type                            |
-| ------------- | ------------------------------- |
-| **`options`** | <code>{ value: string; }</code> |
+Demo ad unit IDs: `demo-banner-yandex`, `demo-interstitial-yandex`, `demo-rewarded-yandex`.
 
-**Returns:** <code>Promise&lt;{ value: string; }&gt;</code>
+Full API reference: [docs/DOCGEN.md](docs/DOCGEN.md).
 
---------------------
+## Acknowledgments
 
-</docgen-api>
+Development used [cordova-plugin-yandex-ads](https://github.com/maximnara/cordova-plugin-yandex-ads) as a reference. Thanks to [maximnara](https://github.com/maximnara) for that work.

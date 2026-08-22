@@ -1,26 +1,49 @@
 <!doctype html>
-<html lang="en" dir="ltr" class="hydrated">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
-    <title>Example Capacitor App</title>
+    <title>Yandex Ads example</title>
     <meta
       name="viewport"
       content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
-    <meta name="format-detection" content="telephone=no" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 16px;
+      }
+      button {
+        display: block;
+        margin: 8px 0;
+        padding: 8px 12px;
+      }
+      #log {
+        white-space: pre-wrap;
+        background: #111;
+        color: #eee;
+        padding: 12px;
+        min-height: 160px;
+        font-size: 12px;
+      }
+    </style>
   </head>
   <body>
     <main>
-      <h1>Capacitor Test Plugin Project</h1>
-      <p>
-        This project can be used to test out the functionality of your plugin. Nothing in the
-        <em>example-app/</em> folder will be published to npm when using this template, so you can create away!
-      </p>
-      <label for="echoInput">Echo Text:</label>
-      <input type="text" id="echoInput" name="echoInput" value="Hello World!" />
-      <button onclick="testEcho()">Click Me!</button>
+      <h1>Yandex Ads</h1>
+      <p>Use demo ad unit ids on a device or emulator. Web is unimplemented.</p>
+      <button id="consentTrue">setUserConsent(true)</button>
+      <button id="initialize">initialize</button>
+      <button id="loadBanner">loadBanner (top, no overlap)</button>
+      <button id="loadBannerOverlap">loadBanner (bottom, overlap)</button>
+      <button id="showBanner">showBanner</button>
+      <button id="hideBanner">hideBanner</button>
+      <button id="loadInterstitial">loadInterstitial</button>
+      <button id="showInterstitial">showInterstitial</button>
+      <button id="loadRewarded">loadRewardedVideo</button>
+      <button id="showRewarded">showRewardedVideo</button>
+      <h2>Log</h2>
+      <div id="log"></div>
     </main>
-
     <script src="./js/example.js" type="module"></script>
   </body>
 </html>

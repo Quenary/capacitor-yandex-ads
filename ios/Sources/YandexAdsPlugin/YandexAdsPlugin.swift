@@ -1,23 +1,122 @@
-import Foundation
 import Capacitor
+import Foundation
+import YandexMobileAds
 
-/**
- * Please read the Capacitor iOS Plugin Development Guide
- * here: https://capacitorjs.com/docs/plugins/ios
- */
 @objc(YandexAdsPlugin)
-public class YandexAdsPlugin: CAPPlugin, CAPBridgedPlugin {
+public class YandexAdsPlugin: CAPPlugin, CAPBridgedPlugin, PluginEventEmitter {
     public let identifier = "YandexAdsPlugin"
     public let jsName = "YandexAds"
     public let pluginMethods: [CAPPluginMethod] = [
-        CAPPluginMethod(name: "echo", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "initialize", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "setUserConsent", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "loadBanner", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "showBanner", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "hideBanner", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "loadInterstitial", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "showInterstitial", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "loadRewardedVideo", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "showRewardedVideo", returnType: CAPPluginReturnPromise),
     ]
-    private let implementation = YandexAds()
 
-    @objc func echo(_ call: CAPPluginCall) {
-        let value = call.getString("value") ?? ""
-        call.resolve([
-            "value": implementation.echo(value)
-        ])
+    private var sdkInitialized = false
+    private var bannerController: BannerController?
+    private var interstitialController: InterstitialController?
+    private var rewardedController: RewardedController?
+
+    func emit(_ eventName: String, data: [String: Any]) {
+        notifyListeners(eventName, data: data)
+    }
+
+    @objc func setUserConsent(_ call: CAPPluginCall) {
+        guard let value = call.getBool("value") else {
+            call.reject("value is required")
+            return
+        }
+        Task { @MainActor in
+            YandexAds.setUserConsent(value)
+            call.resolve()
+        }
+    }
+
+    @objc func initialize(_ call: CAPPluginCall) {
+        Task { @MainActor in
+            if self.sdkInitialized {
+                call.resolve()
+                return
+            }
+            YandexAds.initializeSDK {
+                Task { @MainActor in
+                    self.sdkInitialized = true
+                    call.resolve()
+                }
+            }
+        }
+    }
+
+    @objc func loadBanner(_ call: CAPPluginCall) {
+        runIfInitialized(call) {
+            self.bannerController?.load(call)
+        }
+    }
+
+    @objc func showBanner(_ call: CAPPluginCall) {
+        runIfInitialized(call) {
+            self.bannerController?.show(call)
+        }
+    }
+
+    @objc func hideBanner(_ call: CAPPluginCall) {
+        Task { @MainActor in
+            self.ensureControllers()
+            self.bannerController?.hide(call)
+        }
+    }
+
+    @objc func loadInterstitial(_ call: CAPPluginCall) {
+        runIfInitialized(call) {
+            self.interstitialController?.load(call)
+        }
+    }
+
+    @objc func showInterstitial(_ call: CAPPluginCall) {
+        runIfInitialized(call) {
+            self.interstitialController?.show(call)
+        }
+    }
+
+    @objc func loadRewardedVideo(_ call: CAPPluginCall) {
+        runIfInitialized(call) {
+            self.rewardedController?.load(call)
+        }
+    }
+
+    @objc func showRewardedVideo(_ call: CAPPluginCall) {
+        runIfInitialized(call) {
+            self.rewardedController?.show(call)
+        }
+    }
+
+    private func runIfInitialized(_ call: CAPPluginCall, action: @escaping @MainActor () -> Void) {
+        Task { @MainActor in
+            guard self.sdkInitialized else {
+                call.reject("SDK is not initialized. Call initialize() first.", "not_initialized")
+                return
+            }
+            self.ensureControllers()
+            action()
+        }
+    }
+
+    @MainActor
+    private func ensureControllers() {
+        if bannerController == nil {
+            bannerController = BannerController(plugin: self, emitter: self)
+        }
+        if interstitialController == nil {
+            interstitialController = InterstitialController(plugin: self, emitter: self)
+        }
+        if rewardedController == nil {
+            rewardedController = RewardedController(plugin: self, emitter: self)
+        }
     }
 }

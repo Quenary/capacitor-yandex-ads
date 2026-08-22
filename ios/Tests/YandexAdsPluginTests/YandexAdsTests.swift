@@ -2,14 +2,13 @@ import XCTest
 @testable import YandexAdsPlugin
 
 class YandexAdsTests: XCTestCase {
-    func testEcho() {
-        // This is an example of a functional test case for a plugin.
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
-
-        let implementation = YandexAds()
-        let value = "Hello, World!"
-        let result = implementation.echo(value)
-
-        XCTAssertEqual(value, result)
+    func testPluginRegistersExpectedMethods() {
+        let plugin = YandexAdsPlugin()
+        let names = Set(plugin.pluginMethods.map { $0.name })
+        XCTAssertTrue(names.contains("initialize"))
+        XCTAssertTrue(names.contains("loadBanner"))
+        XCTAssertTrue(names.contains("loadInterstitial"))
+        XCTAssertTrue(names.contains("loadRewardedVideo"))
+        XCTAssertFalse(names.contains("echo"))
     }
 }

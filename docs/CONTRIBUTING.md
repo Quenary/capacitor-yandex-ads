@@ -10,7 +10,7 @@ This guide provides instructions for contributing to this Capacitor plugin.
 1. Install the dependencies.
 
     ```shell
-    npm install
+    npm ci
     ```
 
 1. Install SwiftLint if you're on macOS.
@@ -23,7 +23,7 @@ This guide provides instructions for contributing to this Capacitor plugin.
 
 #### `npm run build`
 
-Build the plugin web assets and generate plugin API documentation using [`@capacitor/docgen`](https://github.com/ionic-team/capacitor-docgen).
+Build the plugin web assets and generate plugin API documentation using [`@capacitor/docgen`](https://github.com/ionic-team/capacitor-docgen). The generated API reference is written to [`docs/DOCGEN.md`](docs/DOCGEN.md).
 
 It will compile the TypeScript code from `src/` into ESM JavaScript in `dist/esm/`. These files are used in apps with bundlers when your plugin is imported.
 
