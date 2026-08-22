@@ -10,3 +10,9 @@ To run the provided example, you can use `npm start` command.
 ```bash
 npm start
 ```
+
+Live-reload on an Android emulator (build the plugin from the repo root first with `npm run build`):
+
+```bash
+npm run serve:android
+```
