@@ -97,6 +97,7 @@
         {
           "assets": [
             "CHANGELOG.md",
+            "docs/DOCGEN.md",
             "package.json",
             "package-lock.json"
           ],

@@ -43,7 +43,7 @@ This template is integrated with ESLint, Prettier, and SwiftLint. Using these to
 
 ## Publishing
 
-Releases on `main` are created by [semantic-release](https://semantic-release.gitbook.io/semantic-release/) using [Conventional Commits](https://www.conventionalcommits.org/). The workflow bumps the version, updates `CHANGELOG.md`, creates a GitHub Release, and publishes to npm via [trusted publishing](https://docs.npmjs.com/trusted-publishers) (OIDC).
+Releases on `main` are created by [semantic-release](https://semantic-release.gitbook.io/semantic-release/) using [Conventional Commits](https://www.conventionalcommits.org/). The workflow bumps the version, updates `CHANGELOG.md` and generated API docs (`docs/DOCGEN.md` from `prepublishOnly` / `docgen`), creates a GitHub Release, and publishes to npm via [trusted publishing](https://docs.npmjs.com/trusted-publishers) (OIDC).
 
 There is a `prepublishOnly` hook in `package.json` which prepares the plugin before publishing.
 
