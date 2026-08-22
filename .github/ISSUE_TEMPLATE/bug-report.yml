@@ -1,0 +1,145 @@
+name: 🐞 Bug report
+description: Report a bug in the Capacitor Yandex Ads plugin
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to fill out this bug report.
+
+        Please check existing issues first. Web is not implemented — reports for the web platform are expected.
+
+  - type: input
+    id: summary
+    attributes:
+      label: What’s the bug?
+      description: A short one-liner describing what went wrong
+      placeholder: Interstitial never shows after a successful load on Android
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A clear and concise description of the bug.
+      placeholder: loadInterstitial resolves, interstitialAdLoaded fires, but showInterstitial does nothing and no error event is emitted.
+    validations:
+      required: true
+
+  - type: input
+    id: expected_behaviour
+    attributes:
+      label: Expected behaviour
+      description: What you expected the plugin to do.
+      placeholder: showInterstitial should present the ad or emit interstitialAdFailedToShow
+    validations:
+      required: true
+
+  - type: textarea
+    id: to_reproduce
+    attributes:
+      label: To reproduce
+      description: Steps to reproduce the bug, ideally from a host Capacitor app after `npx cap sync`.
+      placeholder: |
+        1. Call setUserConsent, then initialize
+        2. loadInterstitial with a demo or production ad unit id
+        3. Wait for interstitialAdLoaded
+        4. Call showInterstitial
+        5. Nothing is shown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: ad_format
+    attributes:
+      label: Ad format
+      description: Which plugin API is involved
+      options:
+        - SDK / initialize / setUserConsent
+        - Banner
+        - Interstitial
+        - Rewarded video
+        - App open
+        - Native
+        - Feed
+        - Multiple / other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      description: Native platform where this happens. Web is not implemented.
+      options:
+        - Android
+        - iOS
+        - Android and iOS
+    validations:
+      required: true
+
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: Plugin, Capacitor, and native environment. Fill in what you know.
+      placeholder: |
+        Plugin: @quenary/capacitor-yandex-ads 1.0.0
+        Capacitor: 8.x
+        Host app: Ionic Angular / React / Vue / vanilla
+        Android: API 34, device or emulator
+        iOS: 18.x, device or simulator
+        Package manager (iOS): CocoaPods / SPM
+      value: |
+        Plugin:
+        Capacitor:
+        Host app:
+        Android:
+        iOS:
+    validations:
+      required: true
+
+  - type: textarea
+    id: code
+    attributes:
+      label: Minimal plugin usage
+      description: The YandexAds calls you make (consent, initialize, load, show, listeners). Demo ad unit ids are fine.
+      placeholder: |
+        await YandexAds.setUserConsent({ value: true });
+        await YandexAds.initialize();
+        await YandexAds.loadInterstitial({ adUnitId: 'demo-interstitial-yandex' });
+        await YandexAds.showInterstitial();
+      render: typescript
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log output
+      description: Android Logcat and/or Xcode console around the failing call. This will be formatted as code.
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I called `setUserConsent` before `initialize`
+          required: false
+        - label: I ran `npx cap sync` after installing or updating the plugin
+          required: false
+        - label: I reproduced this with a Yandex demo ad unit id (if the format has one)
+          required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Extra
+      description: Screenshots, crash stack traces, or anything else that helps (e.g. SKAdNetwork / `-ObjC` linker flags on iOS).
+    validations:
+      required: false

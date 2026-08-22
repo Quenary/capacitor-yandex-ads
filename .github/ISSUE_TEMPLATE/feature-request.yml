@@ -1,0 +1,60 @@
+name: 💡 Feature Request
+description: Suggest an API, ad format, or integration improvement for the plugin
+title: "[Feature] "
+labels: [feature]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Got an idea to make this plugin better?
+        Share it here — the clearer, the better.
+
+        This repo is a Capacitor plugin wrapping Yandex Mobile Ads on Android and iOS (web is not implemented).
+
+  - type: input
+    id: summary
+    attributes:
+      label: What’s the feature?
+      description: Short one-liner describing the feature
+      placeholder: Expose banner size / adaptive banner options
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Plugin API (TypeScript)
+        - Banner
+        - Interstitial
+        - Rewarded video
+        - App open
+        - Native
+        - Feed
+        - Android implementation
+        - iOS implementation
+        - Docs / example app
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Why is it useful?
+      description: What problem does this solve for apps that embed the plugin?
+      placeholder: Host apps need to reserve layout space for a specific banner size instead of overlapping the WebView.
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Proposed API or behaviour
+      description: How you imagine it working. Links to Yandex Ads SDK docs are welcome.
+      placeholder: |
+        loadBanner({ adUnitId, size: 'sticky' | 'inline', ... })
+        See https://ads.yandex.com/helpcenter/ru/dev/android
+    validations:
+      required: false

@@ -1,0 +1,52 @@
+name: 💬 Open Discussion
+description: Ask about integrating the plugin, Yandex Ads SDK behaviour, or an unclear API
+title: "[Discussion] "
+labels: [discussion]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Not sure if it’s a bug or a feature idea?
+        Have questions about Capacitor + Yandex Ads integration, or something worth talking about? Drop it here.
+
+        Web is not implemented. For confirmed bugs or concrete API requests, prefer the Bug report or Feature request templates.
+
+  - type: input
+    id: topic
+    attributes:
+      label: What’s this about?
+      description: Give your discussion a short title or topic
+      placeholder: When should the host app call showAppOpen?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Integration / setup
+        - Android
+        - iOS
+        - Plugin API
+        - Yandex Ads SDK / ad units
+        - Example app
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: background
+    attributes:
+      label: Context or question
+      description: What made you think about this? Capacitor version and platform help if this is an integration question.
+    validations:
+      required: true
+
+  - type: textarea
+    id: input
+    attributes:
+      label: Any initial thoughts?
+      description: Your opinion, options you're considering, or what kind of feedback you want
+    validations:
+      required: false
