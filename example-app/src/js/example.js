@@ -33,6 +33,23 @@ const events = [
   'rewardedVideoAdClicked',
   'rewardedVideoAdImpression',
   'rewardedVideoAdRewarded',
+  'appOpenAdLoaded',
+  'appOpenAdFailedToLoad',
+  'appOpenAdShown',
+  'appOpenAdFailedToShow',
+  'appOpenAdDismissed',
+  'appOpenAdClicked',
+  'appOpenAdImpression',
+  'nativeAdLoaded',
+  'nativeAdFailedToLoad',
+  'nativeAdClicked',
+  'nativeAdImpression',
+  'nativeAdLeftApplication',
+  'nativeAdReturnedToApplication',
+  'feedAdLoaded',
+  'feedAdFailedToLoad',
+  'feedAdClicked',
+  'feedAdImpression',
 ];
 
 for (const eventName of events) {
@@ -95,4 +112,58 @@ document.getElementById('loadRewarded').addEventListener('click', () => {
 
 document.getElementById('showRewarded').addEventListener('click', () => {
   run('showRewardedVideo', () => YandexAds.showRewardedVideo());
+});
+
+document.getElementById('loadAppOpen').addEventListener('click', () => {
+  run('loadAppOpen', () => YandexAds.loadAppOpen({ adUnitId: 'demo-appopenad-yandex' }));
+});
+
+document.getElementById('showAppOpen').addEventListener('click', () => {
+  run('showAppOpen', () => YandexAds.showAppOpen());
+});
+
+document.getElementById('loadNative').addEventListener('click', () => {
+  run('loadNative', () =>
+    YandexAds.loadNative({
+      adUnitId: 'demo-native-content-yandex',
+      position: 'bottom',
+      overlap: false,
+    }),
+  );
+});
+
+document.getElementById('loadNativeOverlap').addEventListener('click', () => {
+  run('loadNativeOverlap', () =>
+    YandexAds.loadNative({
+      adUnitId: 'demo-native-content-yandex',
+      position: 'top',
+      overlap: true,
+      backgroundColor: '#FFFFFF',
+      titleColor: '#111111',
+      bodyColor: '#333333',
+      ctaBackgroundColor: '#1A73E8',
+      ctaTextColor: '#FFFFFF',
+      cornerRadius: 12,
+    }),
+  );
+});
+
+document.getElementById('showNative').addEventListener('click', () => {
+  run('showNative', () => YandexAds.showNative());
+});
+
+document.getElementById('hideNative').addEventListener('click', () => {
+  run('hideNative', () => YandexAds.hideNative());
+});
+
+document.getElementById('loadFeed').addEventListener('click', () => {
+  run('loadFeed', () => YandexAds.loadFeed({ adUnitId: 'demo-feed-yandex' }));
+});
+
+document.getElementById('showFeed').addEventListener('click', () => {
+  run('showFeed', () => YandexAds.showFeed());
+});
+
+document.getElementById('hideFeed').addEventListener('click', () => {
+  run('hideFeed', () => YandexAds.hideFeed());
 });

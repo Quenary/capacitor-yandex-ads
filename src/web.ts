@@ -1,6 +1,13 @@
 import { WebPlugin } from '@capacitor/core';
 
-import type { AdUnitOptions, LoadBannerOptions, UserConsentOptions, YandexAdsPlugin } from './definitions';
+import type {
+  AdUnitOptions,
+  LoadBannerOptions,
+  LoadFeedOptions,
+  LoadNativeOptions,
+  UserConsentOptions,
+  YandexAdsPlugin,
+} from './definitions';
 
 export class YandexAdsWeb extends WebPlugin implements YandexAdsPlugin {
   async initialize(): Promise<void> {
@@ -40,6 +47,41 @@ export class YandexAdsWeb extends WebPlugin implements YandexAdsPlugin {
   }
 
   async showRewardedVideo(): Promise<void> {
+    throw this.unimplemented('Not implemented on web.');
+  }
+
+  async loadAppOpen(options: AdUnitOptions): Promise<void> {
+    void options;
+    throw this.unimplemented('Not implemented on web.');
+  }
+
+  async showAppOpen(): Promise<void> {
+    throw this.unimplemented('Not implemented on web.');
+  }
+
+  async loadNative(options: LoadNativeOptions): Promise<void> {
+    void options;
+    throw this.unimplemented('Not implemented on web.');
+  }
+
+  async showNative(): Promise<void> {
+    throw this.unimplemented('Not implemented on web.');
+  }
+
+  async hideNative(): Promise<void> {
+    throw this.unimplemented('Not implemented on web.');
+  }
+
+  async loadFeed(options: LoadFeedOptions): Promise<void> {
+    void options;
+    throw this.unimplemented('Not implemented on web.');
+  }
+
+  async showFeed(): Promise<void> {
+    throw this.unimplemented('Not implemented on web.');
+  }
+
+  async hideFeed(): Promise<void> {
     throw this.unimplemented('Not implemented on web.');
   }
 }

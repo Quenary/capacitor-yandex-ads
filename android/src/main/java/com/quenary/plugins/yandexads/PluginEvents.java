@@ -24,5 +24,25 @@ final class PluginEvents {
     static final String REWARDED_IMPRESSION = "rewardedVideoAdImpression";
     static final String REWARDED_REWARDED = "rewardedVideoAdRewarded";
 
+    static final String APP_OPEN_LOADED = "appOpenAdLoaded";
+    static final String APP_OPEN_FAILED_TO_LOAD = "appOpenAdFailedToLoad";
+    static final String APP_OPEN_SHOWN = "appOpenAdShown";
+    static final String APP_OPEN_FAILED_TO_SHOW = "appOpenAdFailedToShow";
+    static final String APP_OPEN_DISMISSED = "appOpenAdDismissed";
+    static final String APP_OPEN_CLICKED = "appOpenAdClicked";
+    static final String APP_OPEN_IMPRESSION = "appOpenAdImpression";
+
+    static final String NATIVE_LOADED = "nativeAdLoaded";
+    static final String NATIVE_FAILED_TO_LOAD = "nativeAdFailedToLoad";
+    static final String NATIVE_CLICKED = "nativeAdClicked";
+    static final String NATIVE_IMPRESSION = "nativeAdImpression";
+    static final String NATIVE_LEFT_APPLICATION = "nativeAdLeftApplication";
+    static final String NATIVE_RETURNED_TO_APPLICATION = "nativeAdReturnedToApplication";
+
+    static final String FEED_LOADED = "feedAdLoaded";
+    static final String FEED_FAILED_TO_LOAD = "feedAdFailedToLoad";
+    static final String FEED_CLICKED = "feedAdClicked";
+    static final String FEED_IMPRESSION = "feedAdImpression";
+
     private PluginEvents() {}
 }

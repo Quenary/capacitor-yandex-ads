@@ -13,6 +13,14 @@ Generated from JSDoc in `src/definitions.ts` by [`@capacitor/docgen`](https://gi
 * [`showInterstitial()`](#showinterstitial)
 * [`loadRewardedVideo(...)`](#loadrewardedvideo)
 * [`showRewardedVideo()`](#showrewardedvideo)
+* [`loadAppOpen(...)`](#loadappopen)
+* [`showAppOpen()`](#showappopen)
+* [`loadNative(...)`](#loadnative)
+* [`showNative()`](#shownative)
+* [`hideNative()`](#hidenative)
+* [`loadFeed(...)`](#loadfeed)
+* [`showFeed()`](#showfeed)
+* [`hideFeed()`](#hidefeed)
 * [`addListener('bannerAdLoaded', ...)`](#addlistenerbanneradloaded-)
 * [`addListener('bannerAdFailedToLoad', ...)`](#addlistenerbanneradfailedtoload-)
 * [`addListener('bannerAdClicked', ...)`](#addlistenerbanneradclicked-)
@@ -32,6 +40,23 @@ Generated from JSDoc in `src/definitions.ts` by [`@capacitor/docgen`](https://gi
 * [`addListener('rewardedVideoAdClicked', ...)`](#addlistenerrewardedvideoadclicked-)
 * [`addListener('rewardedVideoAdImpression', ...)`](#addlistenerrewardedvideoadimpression-)
 * [`addListener('rewardedVideoAdRewarded', ...)`](#addlistenerrewardedvideoadrewarded-)
+* [`addListener('appOpenAdLoaded', ...)`](#addlistenerappopenadloaded-)
+* [`addListener('appOpenAdFailedToLoad', ...)`](#addlistenerappopenadfailedtoload-)
+* [`addListener('appOpenAdShown', ...)`](#addlistenerappopenadshown-)
+* [`addListener('appOpenAdFailedToShow', ...)`](#addlistenerappopenadfailedtoshow-)
+* [`addListener('appOpenAdDismissed', ...)`](#addlistenerappopenaddismissed-)
+* [`addListener('appOpenAdClicked', ...)`](#addlistenerappopenadclicked-)
+* [`addListener('appOpenAdImpression', ...)`](#addlistenerappopenadimpression-)
+* [`addListener('nativeAdLoaded', ...)`](#addlistenernativeadloaded-)
+* [`addListener('nativeAdFailedToLoad', ...)`](#addlistenernativeadfailedtoload-)
+* [`addListener('nativeAdClicked', ...)`](#addlistenernativeadclicked-)
+* [`addListener('nativeAdImpression', ...)`](#addlistenernativeadimpression-)
+* [`addListener('nativeAdLeftApplication', ...)`](#addlistenernativeadleftapplication-)
+* [`addListener('nativeAdReturnedToApplication', ...)`](#addlistenernativeadreturnedtoapplication-)
+* [`addListener('feedAdLoaded', ...)`](#addlistenerfeedadloaded-)
+* [`addListener('feedAdFailedToLoad', ...)`](#addlistenerfeedadfailedtoload-)
+* [`addListener('feedAdClicked', ...)`](#addlistenerfeedadclicked-)
+* [`addListener('feedAdImpression', ...)`](#addlistenerfeedadimpression-)
 * [`removeAllListeners()`](#removealllisteners)
 * [Interfaces](#interfaces)
 * [Type Aliases](#type-aliases)
@@ -173,6 +198,123 @@ Show a previously loaded rewarded video. Resolves when the show request starts.
 Listen to `rewardedVideoAdRewarded` for the reward.
 
 **Since:** 0.0.1
+
+--------------------
+
+
+### loadAppOpen(...)
+
+```typescript
+loadAppOpen(options: AdUnitOptions) => Promise<void>
+```
+
+Load an app open ad. Resolves when the ad is loaded.
+The plugin does not show the ad automatically on app resume.
+
+| Param         | Type                                                    |
+| ------------- | ------------------------------------------------------- |
+| **`options`** | <code><a href="#adunitoptions">AdUnitOptions</a></code> |
+
+**Since:** 1.1.0
+
+--------------------
+
+
+### showAppOpen()
+
+```typescript
+showAppOpen() => Promise<void>
+```
+
+Show a previously loaded app open ad. Resolves when the show request starts.
+
+**Since:** 1.1.0
+
+--------------------
+
+
+### loadNative(...)
+
+```typescript
+loadNative(options: LoadNativeOptions) => Promise<void>
+```
+
+Load a native ad into the plugin layout. Resolves when the ad is loaded.
+
+| Param         | Type                                                            |
+| ------------- | --------------------------------------------------------------- |
+| **`options`** | <code><a href="#loadnativeoptions">LoadNativeOptions</a></code> |
+
+**Since:** 1.1.0
+
+--------------------
+
+
+### showNative()
+
+```typescript
+showNative() => Promise<void>
+```
+
+Show a previously loaded native ad.
+
+**Since:** 1.1.0
+
+--------------------
+
+
+### hideNative()
+
+```typescript
+hideNative() => Promise<void>
+```
+
+Hide the native ad and restore the WebView layout.
+
+**Since:** 1.1.0
+
+--------------------
+
+
+### loadFeed(...)
+
+```typescript
+loadFeed(options: LoadFeedOptions) => Promise<void>
+```
+
+Preload a feed of ads. Resolves when the first ads are ready.
+
+| Param         | Type                                                        |
+| ------------- | ----------------------------------------------------------- |
+| **`options`** | <code><a href="#loadfeedoptions">LoadFeedOptions</a></code> |
+
+**Since:** 1.1.0
+
+--------------------
+
+
+### showFeed()
+
+```typescript
+showFeed() => Promise<void>
+```
+
+Show the native ad feed overlay.
+
+**Since:** 1.1.0
+
+--------------------
+
+
+### hideFeed()
+
+```typescript
+hideFeed() => Promise<void>
+```
+
+Hide the native ad feed overlay and restore the WebView layout.
+
+**Since:** 1.1.0
 
 --------------------
 
@@ -519,6 +661,318 @@ addListener(eventName: 'rewardedVideoAdRewarded', listenerFunc: (event: Rewarded
 --------------------
 
 
+### addListener('appOpenAdLoaded', ...)
+
+```typescript
+addListener(eventName: 'appOpenAdLoaded', listenerFunc: () => void) => Promise<PluginListenerHandle>
+```
+
+| Param              | Type                           |
+| ------------------ | ------------------------------ |
+| **`eventName`**    | <code>'appOpenAdLoaded'</code> |
+| **`listenerFunc`** | <code>() =&gt; void</code>     |
+
+**Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
+
+**Since:** 1.1.0
+
+--------------------
+
+
+### addListener('appOpenAdFailedToLoad', ...)
+
+```typescript
+addListener(eventName: 'appOpenAdFailedToLoad', listenerFunc: (event: AdErrorEvent) => void) => Promise<PluginListenerHandle>
+```
+
+| Param              | Type                                                                      |
+| ------------------ | ------------------------------------------------------------------------- |
+| **`eventName`**    | <code>'appOpenAdFailedToLoad'</code>                                      |
+| **`listenerFunc`** | <code>(event: <a href="#aderrorevent">AdErrorEvent</a>) =&gt; void</code> |
+
+**Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
+
+**Since:** 1.1.0
+
+--------------------
+
+
+### addListener('appOpenAdShown', ...)
+
+```typescript
+addListener(eventName: 'appOpenAdShown', listenerFunc: () => void) => Promise<PluginListenerHandle>
+```
+
+| Param              | Type                          |
+| ------------------ | ----------------------------- |
+| **`eventName`**    | <code>'appOpenAdShown'</code> |
+| **`listenerFunc`** | <code>() =&gt; void</code>    |
+
+**Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
+
+**Since:** 1.1.0
+
+--------------------
+
+
+### addListener('appOpenAdFailedToShow', ...)
+
+```typescript
+addListener(eventName: 'appOpenAdFailedToShow', listenerFunc: (event: AdErrorEvent) => void) => Promise<PluginListenerHandle>
+```
+
+| Param              | Type                                                                      |
+| ------------------ | ------------------------------------------------------------------------- |
+| **`eventName`**    | <code>'appOpenAdFailedToShow'</code>                                      |
+| **`listenerFunc`** | <code>(event: <a href="#aderrorevent">AdErrorEvent</a>) =&gt; void</code> |
+
+**Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
+
+**Since:** 1.1.0
+
+--------------------
+
+
+### addListener('appOpenAdDismissed', ...)
+
+```typescript
+addListener(eventName: 'appOpenAdDismissed', listenerFunc: () => void) => Promise<PluginListenerHandle>
+```
+
+| Param              | Type                              |
+| ------------------ | --------------------------------- |
+| **`eventName`**    | <code>'appOpenAdDismissed'</code> |
+| **`listenerFunc`** | <code>() =&gt; void</code>        |
+
+**Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
+
+**Since:** 1.1.0
+
+--------------------
+
+
+### addListener('appOpenAdClicked', ...)
+
+```typescript
+addListener(eventName: 'appOpenAdClicked', listenerFunc: () => void) => Promise<PluginListenerHandle>
+```
+
+| Param              | Type                            |
+| ------------------ | ------------------------------- |
+| **`eventName`**    | <code>'appOpenAdClicked'</code> |
+| **`listenerFunc`** | <code>() =&gt; void</code>      |
+
+**Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
+
+**Since:** 1.1.0
+
+--------------------
+
+
+### addListener('appOpenAdImpression', ...)
+
+```typescript
+addListener(eventName: 'appOpenAdImpression', listenerFunc: (event: AdImpressionEvent) => void) => Promise<PluginListenerHandle>
+```
+
+| Param              | Type                                                                                |
+| ------------------ | ----------------------------------------------------------------------------------- |
+| **`eventName`**    | <code>'appOpenAdImpression'</code>                                                  |
+| **`listenerFunc`** | <code>(event: <a href="#adimpressionevent">AdImpressionEvent</a>) =&gt; void</code> |
+
+**Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
+
+**Since:** 1.1.0
+
+--------------------
+
+
+### addListener('nativeAdLoaded', ...)
+
+```typescript
+addListener(eventName: 'nativeAdLoaded', listenerFunc: () => void) => Promise<PluginListenerHandle>
+```
+
+| Param              | Type                          |
+| ------------------ | ----------------------------- |
+| **`eventName`**    | <code>'nativeAdLoaded'</code> |
+| **`listenerFunc`** | <code>() =&gt; void</code>    |
+
+**Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
+
+**Since:** 1.1.0
+
+--------------------
+
+
+### addListener('nativeAdFailedToLoad', ...)
+
+```typescript
+addListener(eventName: 'nativeAdFailedToLoad', listenerFunc: (event: AdErrorEvent) => void) => Promise<PluginListenerHandle>
+```
+
+| Param              | Type                                                                      |
+| ------------------ | ------------------------------------------------------------------------- |
+| **`eventName`**    | <code>'nativeAdFailedToLoad'</code>                                       |
+| **`listenerFunc`** | <code>(event: <a href="#aderrorevent">AdErrorEvent</a>) =&gt; void</code> |
+
+**Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
+
+**Since:** 1.1.0
+
+--------------------
+
+
+### addListener('nativeAdClicked', ...)
+
+```typescript
+addListener(eventName: 'nativeAdClicked', listenerFunc: () => void) => Promise<PluginListenerHandle>
+```
+
+| Param              | Type                           |
+| ------------------ | ------------------------------ |
+| **`eventName`**    | <code>'nativeAdClicked'</code> |
+| **`listenerFunc`** | <code>() =&gt; void</code>     |
+
+**Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
+
+**Since:** 1.1.0
+
+--------------------
+
+
+### addListener('nativeAdImpression', ...)
+
+```typescript
+addListener(eventName: 'nativeAdImpression', listenerFunc: (event: AdImpressionEvent) => void) => Promise<PluginListenerHandle>
+```
+
+| Param              | Type                                                                                |
+| ------------------ | ----------------------------------------------------------------------------------- |
+| **`eventName`**    | <code>'nativeAdImpression'</code>                                                   |
+| **`listenerFunc`** | <code>(event: <a href="#adimpressionevent">AdImpressionEvent</a>) =&gt; void</code> |
+
+**Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
+
+**Since:** 1.1.0
+
+--------------------
+
+
+### addListener('nativeAdLeftApplication', ...)
+
+```typescript
+addListener(eventName: 'nativeAdLeftApplication', listenerFunc: () => void) => Promise<PluginListenerHandle>
+```
+
+Emitted when the user leaves the app after clicking a native ad.
+Not all SDK versions emit this event.
+
+| Param              | Type                                   |
+| ------------------ | -------------------------------------- |
+| **`eventName`**    | <code>'nativeAdLeftApplication'</code> |
+| **`listenerFunc`** | <code>() =&gt; void</code>             |
+
+**Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
+
+**Since:** 1.1.0
+
+--------------------
+
+
+### addListener('nativeAdReturnedToApplication', ...)
+
+```typescript
+addListener(eventName: 'nativeAdReturnedToApplication', listenerFunc: () => void) => Promise<PluginListenerHandle>
+```
+
+Emitted when the SDK reports a return to the app after an ad click.
+Not all SDK versions emit this event.
+
+| Param              | Type                                         |
+| ------------------ | -------------------------------------------- |
+| **`eventName`**    | <code>'nativeAdReturnedToApplication'</code> |
+| **`listenerFunc`** | <code>() =&gt; void</code>                   |
+
+**Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
+
+**Since:** 1.1.0
+
+--------------------
+
+
+### addListener('feedAdLoaded', ...)
+
+```typescript
+addListener(eventName: 'feedAdLoaded', listenerFunc: () => void) => Promise<PluginListenerHandle>
+```
+
+| Param              | Type                        |
+| ------------------ | --------------------------- |
+| **`eventName`**    | <code>'feedAdLoaded'</code> |
+| **`listenerFunc`** | <code>() =&gt; void</code>  |
+
+**Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
+
+**Since:** 1.1.0
+
+--------------------
+
+
+### addListener('feedAdFailedToLoad', ...)
+
+```typescript
+addListener(eventName: 'feedAdFailedToLoad', listenerFunc: (event: AdErrorEvent) => void) => Promise<PluginListenerHandle>
+```
+
+| Param              | Type                                                                      |
+| ------------------ | ------------------------------------------------------------------------- |
+| **`eventName`**    | <code>'feedAdFailedToLoad'</code>                                         |
+| **`listenerFunc`** | <code>(event: <a href="#aderrorevent">AdErrorEvent</a>) =&gt; void</code> |
+
+**Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
+
+**Since:** 1.1.0
+
+--------------------
+
+
+### addListener('feedAdClicked', ...)
+
+```typescript
+addListener(eventName: 'feedAdClicked', listenerFunc: () => void) => Promise<PluginListenerHandle>
+```
+
+| Param              | Type                         |
+| ------------------ | ---------------------------- |
+| **`eventName`**    | <code>'feedAdClicked'</code> |
+| **`listenerFunc`** | <code>() =&gt; void</code>   |
+
+**Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
+
+**Since:** 1.1.0
+
+--------------------
+
+
+### addListener('feedAdImpression', ...)
+
+```typescript
+addListener(eventName: 'feedAdImpression', listenerFunc: (event: AdImpressionEvent) => void) => Promise<PluginListenerHandle>
+```
+
+| Param              | Type                                                                                |
+| ------------------ | ----------------------------------------------------------------------------------- |
+| **`eventName`**    | <code>'feedAdImpression'</code>                                                     |
+| **`listenerFunc`** | <code>(event: <a href="#adimpressionevent">AdImpressionEvent</a>) =&gt; void</code> |
+
+**Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
+
+**Since:** 1.1.0
+
+--------------------
+
+
 ### removeAllListeners()
 
 ```typescript
@@ -555,6 +1009,28 @@ Remove all native listeners for this plugin.
 | Prop           | Type                | Description                                                                            | Since |
 | -------------- | ------------------- | -------------------------------------------------------------------------------------- | ----- |
 | **`adUnitId`** | <code>string</code> | Ad unit ID from Yandex Advertising Network, or a demo id such as `demo-banner-yandex`. | 0.0.1 |
+
+
+#### LoadNativeOptions
+
+| Prop                     | Type                                                      | Description                                                                                                              | Since |
+| ------------------------ | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ----- |
+| **`position`**           | <code><a href="#bannerposition">BannerPosition</a></code> | Native ad placement. Default is `bottom`.                                                                                | 1.1.0 |
+| **`overlap`**            | <code>boolean</code>                                      | When `true`, the native ad overlays the WebView. When `false` (default), the WebView is inset so content is not covered. | 1.1.0 |
+| **`backgroundColor`**    | <code>string</code>                                       | Optional card background color (`#RRGGBB` or `#AARRGGBB`).                                                               | 1.1.0 |
+| **`titleColor`**         | <code>string</code>                                       | Optional title text color (`#RRGGBB` or `#AARRGGBB`).                                                                    | 1.1.0 |
+| **`bodyColor`**          | <code>string</code>                                       | Optional body text color (`#RRGGBB` or `#AARRGGBB`).                                                                     | 1.1.0 |
+| **`ctaBackgroundColor`** | <code>string</code>                                       | Optional call-to-action background color (`#RRGGBB` or `#AARRGGBB`).                                                     | 1.1.0 |
+| **`ctaTextColor`**       | <code>string</code>                                       | Optional call-to-action text color (`#RRGGBB` or `#AARRGGBB`).                                                           | 1.1.0 |
+| **`cornerRadius`**       | <code>number</code>                                       | Optional card corner radius in density-independent pixels.                                                               | 1.1.0 |
+
+
+#### LoadFeedOptions
+
+| Prop                   | Type                 | Description                                                                                                                   | Since |
+| ---------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----- |
+| **`cardCornerRadius`** | <code>number</code>  | Corner radius of feed cards in density-independent pixels. Default is `16`.                                                   | 1.1.0 |
+| **`overlap`**          | <code>boolean</code> | When `true` (default), the feed overlays the WebView. When `false`, the WebView is inset and the feed is shown at the bottom. | 1.1.0 |
 
 
 #### PluginListenerHandle

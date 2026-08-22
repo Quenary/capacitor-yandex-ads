@@ -15,6 +15,9 @@ public class YandexAdsPlugin extends Plugin implements PluginEventEmitter {
     private BannerController bannerController;
     private InterstitialController interstitialController;
     private RewardedController rewardedController;
+    private AppOpenController appOpenController;
+    private NativeController nativeController;
+    private FeedController feedController;
 
     @Override
     public void load() {
@@ -22,6 +25,9 @@ public class YandexAdsPlugin extends Plugin implements PluginEventEmitter {
         bannerController = new BannerController(this, getBridge().getWebView());
         interstitialController = new InterstitialController(this, activity);
         rewardedController = new RewardedController(this, activity);
+        appOpenController = new AppOpenController(this, activity);
+        nativeController = new NativeController(this, getBridge().getWebView());
+        feedController = new FeedController(this, getBridge().getWebView());
     }
 
     @Override
@@ -91,6 +97,46 @@ public class YandexAdsPlugin extends Plugin implements PluginEventEmitter {
         runIfInitialized(call, () -> rewardedController.show(call));
     }
 
+    @PluginMethod
+    public void loadAppOpen(PluginCall call) {
+        runIfInitialized(call, () -> appOpenController.load(call));
+    }
+
+    @PluginMethod
+    public void showAppOpen(PluginCall call) {
+        runIfInitialized(call, () -> appOpenController.show(call));
+    }
+
+    @PluginMethod
+    public void loadNative(PluginCall call) {
+        runIfInitialized(call, () -> nativeController.load(getActivity(), call));
+    }
+
+    @PluginMethod
+    public void showNative(PluginCall call) {
+        runIfInitialized(call, () -> nativeController.show(getActivity(), call));
+    }
+
+    @PluginMethod
+    public void hideNative(PluginCall call) {
+        getActivity().runOnUiThread(() -> nativeController.hide(call));
+    }
+
+    @PluginMethod
+    public void loadFeed(PluginCall call) {
+        runIfInitialized(call, () -> feedController.load(getActivity(), call));
+    }
+
+    @PluginMethod
+    public void showFeed(PluginCall call) {
+        runIfInitialized(call, () -> feedController.show(getActivity(), call));
+    }
+
+    @PluginMethod
+    public void hideFeed(PluginCall call) {
+        getActivity().runOnUiThread(() -> feedController.hide(call));
+    }
+
     @Override
     protected void handleOnDestroy() {
         if (bannerController != null) {
@@ -101,6 +147,15 @@ public class YandexAdsPlugin extends Plugin implements PluginEventEmitter {
         }
         if (rewardedController != null) {
             rewardedController.destroy();
+        }
+        if (appOpenController != null) {
+            appOpenController.destroy();
+        }
+        if (nativeController != null) {
+            nativeController.destroy();
+        }
+        if (feedController != null) {
+            feedController.destroy();
         }
     }
 

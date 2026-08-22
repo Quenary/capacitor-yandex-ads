@@ -24,7 +24,7 @@ isProject: false
 
 Репозиторий уже сгенерирован (`@quenary/capacitor-yandex-ads`, Capacitor 8, Java/Swift scaffold, [example-app](example-app)). Первая версия заменяет `echo` на реальный SDK 8.
 
-Источники правды: [Capacitor Plugins](https://capacitorjs.com/docs/plugins/creating-plugins), [Android SDK](https://ads.yandex.com/helpcenter/ru/dev/android), [iOS SDK](https://ads.yandex.com/helpcenter/ru/dev/ios), [миграция 8.0](https://ads.yandex.com/helpcenter/en/dev/android/release/8-0-0-migration). [cordova-plugin-yandex-ads](https://github.com/maximnara/cordova-plugin-yandex-ads) и [Ekivokium `AdsService`](../Ekivokium/src/app/core/services/ads.service.ts) — сценарии load/show и retry в приложении, не копируемые хаки.
+Источники правды: [Capacitor Plugins](https://capacitorjs.com/docs/plugins/creating-plugins), [Android SDK](https://ads.yandex.com/helpcenter/ru/dev/android), [iOS SDK](https://ads.yandex.com/helpcenter/ru/dev/ios), [миграция 8.0](https://ads.yandex.com/helpcenter/en/dev/android/release/8-0-0-migration). [cordova-plugin-yandex-ads](https://github.com/maximnara/cordova-plugin-yandex-ads) — ориентир по сценариям load/show; retry остаётся в приложении, Cordova-хаки не копируем.
 
 ## Что не копировать из Cordova
 
@@ -33,7 +33,7 @@ isProject: false
 - `load()` сразу `success()`, результат только в событии — `load*` должен **resolve/reject по факту загрузки** и дублировать события.
 - Глобальные `blockId` только в `init` — `adUnitId` передаётся в каждый `load*` (гибче, как в доках Yandex).
 - `reloadBanner`, кастомный `bannerSize {width,height}`, пересборка иерархии WebView через `LinearLayout`.
-- Авто-retry внутри плагина при `onAdFailedToLoad` (Yandex явно запрещает бесконечные повторы; retry остаётся в приложении, как сейчас в Ekivokium).
+- Авто-retry внутри плагина при `onAdFailedToLoad` (Yandex явно запрещает бесконечные повторы; retry остаётся в приложении).
 - Instream/Feed/App Open, D-pad MainActivity, mediation, ExoPlayer.
 - Слой совместимости `window`/`CustomEvent` с именами `interstitialDidLoad` — миграция через `addListener`, не dual-dispatch.
 - Асимметрию Cordova: на iOS **обязательно** вызывать `YandexAds.initializeSDK` (upstream iOS `init` этого не делает).
@@ -90,7 +90,7 @@ Web ([`src/web.ts`](src/web.ts)): `unimplemented()` на всех методах
 - Interstitial: `interstitialAdLoaded`, `interstitialAdFailedToLoad`, `interstitialAdShown`, `interstitialAdFailedToShow`, `interstitialAdDismissed`, `interstitialAdClicked`, `interstitialAdImpression`
 - Rewarded: `rewardedVideoAdLoaded`, `rewardedVideoAdFailedToLoad`, `rewardedVideoAdShown`, `rewardedVideoAdFailedToShow`, `rewardedVideoAdDismissed`, `rewardedVideoAdClicked`, `rewardedVideoAdImpression`, `rewardedVideoAdRewarded`
 
-`load*` и `failedToLoad` события **и** Promise — потребители вроде Ekivokium могут перейти на `await loadInterstitial()`, не теряя подписок.
+`load*` и `failedToLoad` события **и** Promise — host-приложение может перейти на `await loadInterstitial()`, не теряя подписок.
 
 ## Нативная архитектура
 
@@ -157,10 +157,10 @@ Android остаётся **Java** (scaffold). Хелперы рядом с пл�
 - `npm run build` (tsc + docgen).
 - `npm run verify:web`; Android `./gradlew :android:build` когда SDK подключён.
 - Ручной прогон example-app на устройстве: demo blocks, overlap true/false, reward payload, consent до init.
-- Юнит-тесты native SDK не мокаем в v1; web — только unimplemented. Retry/timeout остаются тестами приложения (Ekivokium).
+- Юнит-тесты native SDK не мокаем в v1; web — только unimplemented. Retry/timeout остаются тестами host-приложения.
 
-## Миграция Ekivokium (после плагина, не в этом репо)
+## Миграция host-приложения (после плагина, не в этом репо)
 
-Фактический баннер в приложении уже sticky: `bannerSize: { height: window.outerHeight * 0.12 }` без `width` → Cordova падает в `BannerAdSize.stickySize`, а не inline. Соответствие: `loadBanner({ adUnitId, position: 'top', overlap: false })`.
+Типичный Cordova sticky-баннер (`bannerSize` только с `height`, без `width`) соответствует `loadBanner({ adUnitId, position: 'top', overlap: false })`.
 
-`AdsService` слушает только load/fail (banner, interstitial, rewarded) и rewarded outcome (`rewarded` / `dismissed` / `failedToShow`). Может заменить `fromEvent(window, …)` на `await load*()` + `addListener('rewardedVideoAdRewarded', …)`. `configAds`: `setUserConsent` → `initialize`; block ids уходят из `init` на каждый `load*`. Retry/timeout остаются в сервисе приложения.
+Слой рекламы в приложении обычно слушает load/fail (banner, interstitial, rewarded) и rewarded outcome (`rewarded` / `dismissed` / `failedToShow`). Миграция: заменить `fromEvent(window, …)` на `await load*()` + `addListener('rewardedVideoAdRewarded', …)`. GDPR: `setUserConsent` → `initialize`; block ids уходят из `init` на каждый `load*`. Retry/timeout остаются в сервисе приложения.

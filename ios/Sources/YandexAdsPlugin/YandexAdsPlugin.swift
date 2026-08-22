@@ -16,12 +16,23 @@ public class YandexAdsPlugin: CAPPlugin, CAPBridgedPlugin, PluginEventEmitter {
         CAPPluginMethod(name: "showInterstitial", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "loadRewardedVideo", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "showRewardedVideo", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "loadAppOpen", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "showAppOpen", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "loadNative", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "showNative", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "hideNative", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "loadFeed", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "showFeed", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "hideFeed", returnType: CAPPluginReturnPromise),
     ]
 
     private var sdkInitialized = false
     private var bannerController: BannerController?
     private var interstitialController: InterstitialController?
     private var rewardedController: RewardedController?
+    private var appOpenController: AppOpenController?
+    private var nativeController: NativeController?
+    private var feedController: FeedController?
 
     func emit(_ eventName: String, data: [String: Any]) {
         notifyListeners(eventName, data: data)
@@ -96,6 +107,56 @@ public class YandexAdsPlugin: CAPPlugin, CAPBridgedPlugin, PluginEventEmitter {
         }
     }
 
+    @objc func loadAppOpen(_ call: CAPPluginCall) {
+        runIfInitialized(call) {
+            self.appOpenController?.load(call)
+        }
+    }
+
+    @objc func showAppOpen(_ call: CAPPluginCall) {
+        runIfInitialized(call) {
+            self.appOpenController?.show(call)
+        }
+    }
+
+    @objc func loadNative(_ call: CAPPluginCall) {
+        runIfInitialized(call) {
+            self.nativeController?.load(call)
+        }
+    }
+
+    @objc func showNative(_ call: CAPPluginCall) {
+        runIfInitialized(call) {
+            self.nativeController?.show(call)
+        }
+    }
+
+    @objc func hideNative(_ call: CAPPluginCall) {
+        Task { @MainActor in
+            self.ensureControllers()
+            self.nativeController?.hide(call)
+        }
+    }
+
+    @objc func loadFeed(_ call: CAPPluginCall) {
+        runIfInitialized(call) {
+            self.feedController?.load(call)
+        }
+    }
+
+    @objc func showFeed(_ call: CAPPluginCall) {
+        runIfInitialized(call) {
+            self.feedController?.show(call)
+        }
+    }
+
+    @objc func hideFeed(_ call: CAPPluginCall) {
+        Task { @MainActor in
+            self.ensureControllers()
+            self.feedController?.hide(call)
+        }
+    }
+
     private func runIfInitialized(_ call: CAPPluginCall, action: @escaping @MainActor () -> Void) {
         Task { @MainActor in
             guard self.sdkInitialized else {
@@ -117,6 +178,15 @@ public class YandexAdsPlugin: CAPPlugin, CAPBridgedPlugin, PluginEventEmitter {
         }
         if rewardedController == nil {
             rewardedController = RewardedController(plugin: self, emitter: self)
+        }
+        if appOpenController == nil {
+            appOpenController = AppOpenController(plugin: self, emitter: self)
+        }
+        if nativeController == nil {
+            nativeController = NativeController(plugin: self, emitter: self)
+        }
+        if feedController == nil {
+            feedController = FeedController(plugin: self, emitter: self)
         }
     }
 }

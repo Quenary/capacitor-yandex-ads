@@ -1,6 +1,6 @@
 # @quenary/capacitor-yandex-ads
 
-Capacitor plugin for [Yandex Mobile Ads SDK](https://ads.yandex.com/helpcenter/ru/dev/android) on Android and iOS. Supports sticky banners, interstitials, and rewarded video.
+Capacitor plugin for [Yandex Mobile Ads SDK](https://ads.yandex.com/helpcenter/ru/dev/android) on Android and iOS. Supports sticky banners, interstitials, rewarded video, app open ads, native ads, and ad feeds.
 
 Web is not implemented.
 
@@ -45,9 +45,24 @@ const rewardedHandle = await YandexAds.addListener('rewardedVideoAdRewarded', (r
 await YandexAds.loadRewardedVideo({ adUnitId: 'demo-rewarded-yandex' });
 await YandexAds.showRewardedVideo();
 await rewardedHandle.remove();
+
+await YandexAds.loadAppOpen({ adUnitId: 'demo-appopenad-yandex' });
+await YandexAds.showAppOpen();
+
+await YandexAds.loadNative({
+  adUnitId: 'demo-native-content-yandex',
+  position: 'bottom',
+  overlap: false,
+});
+await YandexAds.showNative();
+
+await YandexAds.loadFeed({ adUnitId: 'demo-feed-yandex' });
+await YandexAds.showFeed();
 ```
 
-Demo ad unit IDs: `demo-banner-yandex`, `demo-interstitial-yandex`, `demo-rewarded-yandex`.
+The plugin does not show app open ads automatically on resume. Call `showAppOpen` from the host app when appropriate.
+
+Demo ad unit IDs: `demo-banner-yandex`, `demo-interstitial-yandex`, `demo-rewarded-yandex`, `demo-appopenad-yandex`, `demo-native-content-yandex`, `demo-feed-yandex`.
 
 Full API reference: [docs/DOCGEN.md](docs/DOCGEN.md).
 

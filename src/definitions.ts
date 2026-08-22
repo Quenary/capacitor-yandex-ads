@@ -20,6 +20,74 @@ export interface AdUnitOptions {
   adUnitId: string;
 }
 
+export interface LoadNativeOptions extends AdUnitOptions {
+  /**
+   * Native ad placement. Default is `bottom`.
+   *
+   * @since 1.1.0
+   */
+  position?: BannerPosition;
+  /**
+   * When `true`, the native ad overlays the WebView.
+   * When `false` (default), the WebView is inset so content is not covered.
+   *
+   * @since 1.1.0
+   */
+  overlap?: boolean;
+  /**
+   * Optional card background color (`#RRGGBB` or `#AARRGGBB`).
+   *
+   * @since 1.1.0
+   */
+  backgroundColor?: string;
+  /**
+   * Optional title text color (`#RRGGBB` or `#AARRGGBB`).
+   *
+   * @since 1.1.0
+   */
+  titleColor?: string;
+  /**
+   * Optional body text color (`#RRGGBB` or `#AARRGGBB`).
+   *
+   * @since 1.1.0
+   */
+  bodyColor?: string;
+  /**
+   * Optional call-to-action background color (`#RRGGBB` or `#AARRGGBB`).
+   *
+   * @since 1.1.0
+   */
+  ctaBackgroundColor?: string;
+  /**
+   * Optional call-to-action text color (`#RRGGBB` or `#AARRGGBB`).
+   *
+   * @since 1.1.0
+   */
+  ctaTextColor?: string;
+  /**
+   * Optional card corner radius in density-independent pixels.
+   *
+   * @since 1.1.0
+   */
+  cornerRadius?: number;
+}
+
+export interface LoadFeedOptions extends AdUnitOptions {
+  /**
+   * Corner radius of feed cards in density-independent pixels. Default is `16`.
+   *
+   * @since 1.1.0
+   */
+  cardCornerRadius?: number;
+  /**
+   * When `true` (default), the feed overlays the WebView.
+   * When `false`, the WebView is inset and the feed is shown at the bottom.
+   *
+   * @since 1.1.0
+   */
+  overlap?: boolean;
+}
+
 export interface LoadBannerOptions extends AdUnitOptions {
   /**
    * Sticky banner placement. Default is `bottom`.
@@ -143,6 +211,63 @@ export interface YandexAdsPlugin {
   showRewardedVideo(): Promise<void>;
 
   /**
+   * Load an app open ad. Resolves when the ad is loaded.
+   * The plugin does not show the ad automatically on app resume.
+   *
+   * @since 1.1.0
+   */
+  loadAppOpen(options: AdUnitOptions): Promise<void>;
+
+  /**
+   * Show a previously loaded app open ad. Resolves when the show request starts.
+   *
+   * @since 1.1.0
+   */
+  showAppOpen(): Promise<void>;
+
+  /**
+   * Load a native ad into the plugin layout. Resolves when the ad is loaded.
+   *
+   * @since 1.1.0
+   */
+  loadNative(options: LoadNativeOptions): Promise<void>;
+
+  /**
+   * Show a previously loaded native ad.
+   *
+   * @since 1.1.0
+   */
+  showNative(): Promise<void>;
+
+  /**
+   * Hide the native ad and restore the WebView layout.
+   *
+   * @since 1.1.0
+   */
+  hideNative(): Promise<void>;
+
+  /**
+   * Preload a feed of ads. Resolves when the first ads are ready.
+   *
+   * @since 1.1.0
+   */
+  loadFeed(options: LoadFeedOptions): Promise<void>;
+
+  /**
+   * Show the native ad feed overlay.
+   *
+   * @since 1.1.0
+   */
+  showFeed(): Promise<void>;
+
+  /**
+   * Hide the native ad feed overlay and restore the WebView layout.
+   *
+   * @since 1.1.0
+   */
+  hideFeed(): Promise<void>;
+
+  /**
    * @since 0.0.1
    */
   addListener(eventName: 'bannerAdLoaded', listenerFunc: () => void): Promise<PluginListenerHandle>;
@@ -262,6 +387,118 @@ export interface YandexAdsPlugin {
   addListener(
     eventName: 'rewardedVideoAdRewarded',
     listenerFunc: (event: RewardedEvent) => void,
+  ): Promise<PluginListenerHandle>;
+
+  /**
+   * @since 1.1.0
+   */
+  addListener(eventName: 'appOpenAdLoaded', listenerFunc: () => void): Promise<PluginListenerHandle>;
+
+  /**
+   * @since 1.1.0
+   */
+  addListener(
+    eventName: 'appOpenAdFailedToLoad',
+    listenerFunc: (event: AdErrorEvent) => void,
+  ): Promise<PluginListenerHandle>;
+
+  /**
+   * @since 1.1.0
+   */
+  addListener(eventName: 'appOpenAdShown', listenerFunc: () => void): Promise<PluginListenerHandle>;
+
+  /**
+   * @since 1.1.0
+   */
+  addListener(
+    eventName: 'appOpenAdFailedToShow',
+    listenerFunc: (event: AdErrorEvent) => void,
+  ): Promise<PluginListenerHandle>;
+
+  /**
+   * @since 1.1.0
+   */
+  addListener(eventName: 'appOpenAdDismissed', listenerFunc: () => void): Promise<PluginListenerHandle>;
+
+  /**
+   * @since 1.1.0
+   */
+  addListener(eventName: 'appOpenAdClicked', listenerFunc: () => void): Promise<PluginListenerHandle>;
+
+  /**
+   * @since 1.1.0
+   */
+  addListener(
+    eventName: 'appOpenAdImpression',
+    listenerFunc: (event: AdImpressionEvent) => void,
+  ): Promise<PluginListenerHandle>;
+
+  /**
+   * @since 1.1.0
+   */
+  addListener(eventName: 'nativeAdLoaded', listenerFunc: () => void): Promise<PluginListenerHandle>;
+
+  /**
+   * @since 1.1.0
+   */
+  addListener(
+    eventName: 'nativeAdFailedToLoad',
+    listenerFunc: (event: AdErrorEvent) => void,
+  ): Promise<PluginListenerHandle>;
+
+  /**
+   * @since 1.1.0
+   */
+  addListener(eventName: 'nativeAdClicked', listenerFunc: () => void): Promise<PluginListenerHandle>;
+
+  /**
+   * @since 1.1.0
+   */
+  addListener(
+    eventName: 'nativeAdImpression',
+    listenerFunc: (event: AdImpressionEvent) => void,
+  ): Promise<PluginListenerHandle>;
+
+  /**
+   * Emitted when the user leaves the app after clicking a native ad.
+   * Not all SDK versions emit this event.
+   *
+   * @since 1.1.0
+   */
+  addListener(eventName: 'nativeAdLeftApplication', listenerFunc: () => void): Promise<PluginListenerHandle>;
+
+  /**
+   * Emitted when the SDK reports a return to the app after an ad click.
+   * Not all SDK versions emit this event.
+   *
+   * @since 1.1.0
+   */
+  addListener(eventName: 'nativeAdReturnedToApplication', listenerFunc: () => void): Promise<PluginListenerHandle>;
+
+  /**
+   * @since 1.1.0
+   */
+  addListener(eventName: 'feedAdLoaded', listenerFunc: () => void): Promise<PluginListenerHandle>;
+
+  /**
+   * @since 1.1.0
+   */
+  addListener(
+    eventName: 'feedAdFailedToLoad',
+    listenerFunc: (event: AdErrorEvent) => void,
+  ): Promise<PluginListenerHandle>;
+
+  /**
+   * @since 1.1.0
+   */
+  addListener(eventName: 'feedAdClicked', listenerFunc: () => void): Promise<PluginListenerHandle>;
+
+  /**
+   * @since 1.1.0
+   */
+  addListener(
+    eventName: 'feedAdImpression',
+    listenerFunc: (event: AdImpressionEvent) => void,
   ): Promise<PluginListenerHandle>;
 
   /**

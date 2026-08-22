@@ -22,4 +22,24 @@ enum PluginEvents {
     static let rewardedClicked = "rewardedVideoAdClicked"
     static let rewardedImpression = "rewardedVideoAdImpression"
     static let rewardedRewarded = "rewardedVideoAdRewarded"
+
+    static let appOpenLoaded = "appOpenAdLoaded"
+    static let appOpenFailedToLoad = "appOpenAdFailedToLoad"
+    static let appOpenShown = "appOpenAdShown"
+    static let appOpenFailedToShow = "appOpenAdFailedToShow"
+    static let appOpenDismissed = "appOpenAdDismissed"
+    static let appOpenClicked = "appOpenAdClicked"
+    static let appOpenImpression = "appOpenAdImpression"
+
+    static let nativeLoaded = "nativeAdLoaded"
+    static let nativeFailedToLoad = "nativeAdFailedToLoad"
+    static let nativeClicked = "nativeAdClicked"
+    static let nativeImpression = "nativeAdImpression"
+    static let nativeLeftApplication = "nativeAdLeftApplication"
+    static let nativeReturnedToApplication = "nativeAdReturnedToApplication"
+
+    static let feedLoaded = "feedAdLoaded"
+    static let feedFailedToLoad = "feedAdFailedToLoad"
+    static let feedClicked = "feedAdClicked"
+    static let feedImpression = "feedAdImpression"
 }
