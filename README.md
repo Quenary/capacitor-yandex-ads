@@ -8,7 +8,7 @@ Web is not implemented.
 
 | Plugin | Capacitor | Yandex Ads Android | Yandex Ads iOS |
 | --- | --- | --- | --- |
-| 0.0.1 | 8.x | 8.2.0 | 8.3.0 |
+| 1.0.0 | 8.x | 8.2.0 | 8.3.0 |
 
 ## Install
 

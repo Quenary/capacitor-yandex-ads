@@ -43,10 +43,8 @@ This template is integrated with ESLint, Prettier, and SwiftLint. Using these to
 
 ## Publishing
 
-There is a `prepublishOnly` hook in `package.json` which prepares the plugin before publishing, so all you need to do is run:
+Releases on `main` are created by [semantic-release](https://semantic-release.gitbook.io/semantic-release/) using [Conventional Commits](https://www.conventionalcommits.org/). The workflow bumps the version, updates `CHANGELOG.md`, creates a GitHub Release, and publishes to npm via [trusted publishing](https://docs.npmjs.com/trusted-publishers) (OIDC).
 
-```shell
-npm publish
-```
+There is a `prepublishOnly` hook in `package.json` which prepares the plugin before publishing.
 
 > **Note**: The [`files`](https://docs.npmjs.com/cli/v7/configuring-npm/package-json#files) array in `package.json` specifies which files get published. If you rename files/directories or add files elsewhere, you may need to update it.
