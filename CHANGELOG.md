@@ -1,3 +1,10 @@
+# [1.1.0](https://github.com/Quenary/capacitor-yandex-ads/compare/v1.0.0...v1.1.0) (2026-08-22)
+
+
+### Features
+
+* add support for App Open, Native, and Feed ad formats in Yandex Ads plugin ([c2bf789](https://github.com/Quenary/capacitor-yandex-ads/commit/c2bf7893130976d9b685d105da7aa09cd0e6f52a))
+
 # 1.0.0 (2026-08-22)
 
 
